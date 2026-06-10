@@ -7,9 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+
+- Converted the repository to a standalone skill installable with `pnpx skills add MauricioDMO/atomic-design-skill`.
+
 ### Changed
 
-- Updated creator attribution and plugin metadata.
+- Updated creator attribution and standalone skill metadata.
 - Consolidated the Atomic Design content into a single `atomic-design` skill with internal `concepts`, `examples`, and `reference` folders.
 - Clarified validation guidance, external foundations, cross-document references, and Atomic Design classification notes.
 

@@ -1,6 +1,6 @@
 # Fundamentals
 
-Atomic Design is Brad Frost's methodology for building scalable design systems by composing smaller UI pieces into larger ones. This plugin extends the original five-stage model with **quarks**, a level below atoms for design tokens.
+Atomic Design is Brad Frost's methodology for building scalable design systems by composing smaller UI pieces into larger ones. This skill extends the original five-stage model with **quarks**, a level below atoms for design tokens.
 
 The original model has atoms, molecules, organisms, templates, and pages. Quarks are an implementation convention for primitive design values such as color, spacing, typography, shadows, radii, breakpoints, and motion tokens.
 

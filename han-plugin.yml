@@ -1,5 +1,0 @@
-# atomic-design plugin configuration
-# This plugin provides one atomic design methodology skill
-
-# No hooks - this plugin provides skill content only
-hooks: {}

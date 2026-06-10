@@ -1,45 +1,54 @@
-# Atomic Design
+# Atomic Design Skill
 
-Methodology and validation guidance for Atomic Design in component-based projects.
+Standalone skill for applying Brad Frost's Atomic Design methodology in component-based UI projects, extended with quarks for design tokens.
 
-## Overview
+## Install
 
-This plugin provides a single comprehensive skill and validation guidance for implementing Brad Frost's Atomic Design methodology, extended with quarks for design tokens. Atomic Design organizes UI components into a clear hierarchy:
+```bash
+pnpx skills add MauricioDMO/atomic-design-skill
+```
 
-0. **Quarks** - Design tokens (colors, spacing, typography, shadows)
-1. **Atoms** - Basic building blocks (buttons, inputs, labels)
-2. **Molecules** - Groups of atoms (form fields, search bars)
-3. **Organisms** - Complex UI sections (headers, footers, cards)
-4. **Templates** - Page layouts without content
-5. **Pages** - Templates with real content
+To install globally:
 
-Created by [MauricioDMO](https://mauriciodmo.com).
+```bash
+pnpx skills add MauricioDMO/atomic-design-skill -g
+```
 
-## Skill
+## What It Covers
 
-This plugin provides one skill:
+- **Quarks**: design tokens such as colors, spacing, typography, shadows, radii, breakpoints, and animation timing.
+- **Atoms**: base UI building blocks such as buttons, inputs, labels, icons, text, badges, avatars, and loaders.
+- **Molecules**: focused groups of atoms such as form fields, search forms, nav items, and card headers.
+- **Organisms**: standalone UI sections such as headers, footers, sidebars, product cards, data tables, and comment sections.
+- **Templates**: page-level layouts with placeholder or slotted content.
+- **Pages**: real instances of templates with representative content, data, routing, and user journeys.
 
-- **atomic-design** - Atomic Design methodology, hierarchy, quarks, atoms, molecules, organisms, templates, pages, examples, validation, and framework integration patterns
+## Structure
 
-Detailed material is organized inside the skill folder:
-
-- `concepts/` - Core concepts, composition rules, naming, and structure
-- `examples/` - Examples for quarks, atoms, molecules, organisms, templates, pages, and framework integration
-- `reference/` - Import validation and anti-pattern checklists
+```text
+.
+├── SKILL.md
+├── concepts/
+├── examples/
+├── reference/
+├── README.md
+├── CHANGELOG.md
+└── LICENSE
+```
 
 ## Usage
 
-Invoke it using the Skill tool:
+After installation, ask your agent to apply Atomic Design while designing, reviewing, or refactoring a component hierarchy.
 
-```javascript
-Skill("atomic-design:atomic-design")
-```
+Example prompts:
 
-The skill provides a compact entry point and references deeper files for detailed concepts and examples.
+- "Review this React component structure using Atomic Design."
+- "Help me split this dashboard UI into atoms, molecules, organisms, templates, and pages."
+- "Add import hierarchy rules for quarks, atoms, molecules, organisms, templates, and pages."
 
 ## Validation Guidance
 
-This plugin does not install runtime hooks. It provides skill content and ESLint configuration guidance for enforcing proper component import hierarchy with [eslint-plugin-atomic-design](https://github.com/nicksrandall/eslint-plugin-atomic-design).
+This skill does not install runtime hooks. It provides skill content and ESLint configuration guidance for enforcing proper component import hierarchy with [eslint-plugin-atomic-design](https://github.com/nicksrandall/eslint-plugin-atomic-design).
 
 ### Hierarchical Import Validation
 
@@ -79,7 +88,7 @@ The ESLint rule accepts these options:
 | `pathPatterns` | `Array<RegExpString>` | - | Custom regex for identifying levels |
 | `module` | `'strict' \| 'loose' \| 'off' \| false` | `'loose'` | How to handle sibling module imports |
 
-**This plugin's configuration:**
+**Suggested configuration:**
 
 ```json
 {
@@ -99,16 +108,6 @@ Key configuration choices:
 - **quarks** included at the start for design token support
 - **=organisms** allows organisms to import from other organisms (common pattern)
 - **module: "loose"** provides flexibility for sibling module imports
-
-## Installation
-
-Install with the Han CLI:
-
-```bash
-han plugin install atomic-design
-```
-
-Or add to your Claude Code settings manually.
 
 ## Requirements
 
@@ -197,3 +196,7 @@ Props should flow downward through the hierarchy:
 - [Atomic Design by Brad Frost](https://atomicdesign.bradfrost.com/)
 - [Pattern Lab](https://patternlab.io/)
 - [Storybook](https://storybook.js.org/)
+
+## License
+
+Apache-2.0
