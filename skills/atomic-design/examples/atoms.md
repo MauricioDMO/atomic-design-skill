@@ -8,8 +8,6 @@ Atoms are the smallest meaningful UI components.
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-const buttonBaseClasses = 'inline-flex items-center justify-center gap-2 rounded-control font-medium transition-colors focus-ring disabled:pointer-events-none disabled:opacity-50';
-
 const buttonVariants = {
   primary: 'bg-primary-600 text-surface hover:bg-primary-700',
   secondary: 'border border-foreground/15 bg-surface text-foreground hover:bg-surface-muted',
@@ -21,6 +19,8 @@ const buttonSizes = {
   md: 'h-10 px-4 text-sm',
   lg: 'h-12 px-5 text-base',
 } as const;
+
+const buttonBaseClasses = 'inline-flex items-center justify-center gap-2 rounded-control font-medium transition-colors focus-ring disabled:pointer-events-none disabled:opacity-50';
 
 export type ButtonVariant = keyof typeof buttonVariants;
 export type ButtonSize = keyof typeof buttonSizes;
@@ -49,13 +49,15 @@ export function Button({
   ...props
 }: ButtonProps) {
   const accessibleLabel = isLoading
-    ? [loadingLabel, ariaLabel ?? (typeof children === 'string' ? children : undefined)].filter(Boolean).join(', ')
+    ? [loadingLabel, ariaLabel ?? (typeof children === 'string' ? children : undefined)]
+        .filter(Boolean)
+        .join(', ')
     : ariaLabel;
 
   return (
     <button
-      className={cn(buttonBaseClasses, buttonVariants[variant], buttonSizes[size], className)}
       type={type}
+      className={cn(buttonBaseClasses, buttonVariants[variant], buttonSizes[size], className)}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
       aria-label={accessibleLabel}
@@ -79,7 +81,11 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   hasError?: boolean;
 }
 
-export function Input({ hasError = false, className, ...props }: InputProps) {
+export function Input({
+  hasError = false,
+  className,
+  ...props
+}: InputProps) {
   return (
     <input
       className={cn(

@@ -15,11 +15,21 @@ export interface MainLayoutProps {
   sidebarLabel?: string;
 }
 
-export function MainLayout({ header, footer, children, sidebar, sidebarLabel }: MainLayoutProps) {
+export function MainLayout({
+  header,
+  footer,
+  children,
+  sidebar,
+  sidebarLabel,
+}: MainLayoutProps) {
   const sidebarContent = sidebarLabel ? (
-    <aside aria-label={sidebarLabel} className="rounded-card bg-surface p-section shadow-card">{sidebar}</aside>
+    <aside aria-label={sidebarLabel} className="rounded-card bg-surface p-section shadow-card">
+      {sidebar}
+    </aside>
   ) : (
-    <div className="rounded-card bg-surface p-section shadow-card">{sidebar}</div>
+    <div className="rounded-card bg-surface p-section shadow-card">
+      {sidebar}
+    </div>
   );
 
   return (
@@ -27,7 +37,9 @@ export function MainLayout({ header, footer, children, sidebar, sidebarLabel }: 
       {header}
       <main className="mx-auto grid w-full max-w-7xl gap-section px-section py-8 lg:grid-cols-[16rem_1fr]">
         {sidebar ? sidebarContent : null}
-        <div className="rounded-card bg-surface p-section shadow-card">{children}</div>
+        <div className="rounded-card bg-surface p-section shadow-card">
+          {children}
+        </div>
       </main>
       {footer}
     </div>
@@ -45,9 +57,9 @@ import { Footer } from '@/components/organisms/Footer';
 import { ProductGrid } from '@/components/organisms/ProductGrid';
 
 export interface HomePageProps {
-  products: ComponentProps<typeof ProductGrid>['products'];
   headerProps: ComponentProps<typeof Header>;
   footerProps: ComponentProps<typeof Footer>;
+  products: ComponentProps<typeof ProductGrid>['products'];
 }
 
 export function HomePage({ products, headerProps, footerProps }: HomePageProps) {

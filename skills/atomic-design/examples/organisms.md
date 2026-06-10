@@ -5,8 +5,7 @@ Organisms are standalone sections that can own product context.
 ## Header
 
 ```tsx
-import { useId, useState } from 'react';
-import type { ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { Button } from '@/components/atoms/Button';
 import { NavItem } from '@/components/molecules/NavItem';
 import { SearchForm } from '@/components/molecules/SearchForm';
@@ -28,18 +27,30 @@ export interface HeaderProps {
 export function Header({ logo, navigation, activeNavId, onSearch, actions }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileNavId = useId();
+  const toggleMobileNav = () => setMobileOpen((value) => !value);
 
   return (
     <header className="flex flex-wrap items-center gap-section border-b border-foreground/10 bg-surface px-section py-4">
       <div className="text-lg font-semibold text-foreground">{logo}</div>
+
       <nav className="hidden items-center gap-4 md:flex" aria-label="Main navigation">
         {navigation.map((item) => (
           <NavItem key={item.id} {...item} isActive={item.id === activeNavId} />
         ))}
       </nav>
+
       {onSearch ? <SearchForm onSubmit={onSearch} className="ml-auto" /> : null}
       {actions}
-      <Button className="md:hidden" aria-controls={mobileNavId} aria-expanded={mobileOpen} onClick={() => setMobileOpen((value) => !value)}>Menu</Button>
+
+      <Button
+        className="md:hidden"
+        aria-controls={mobileNavId}
+        aria-expanded={mobileOpen}
+        onClick={toggleMobileNav}
+      >
+        Menu
+      </Button>
+
       {mobileOpen ? (
         <nav id={mobileNavId} className="grid basis-full gap-2 md:hidden" aria-label="Mobile navigation">
           {navigation.map((item) => (
@@ -74,9 +85,15 @@ export interface ProductCardProps {
 export function ProductCard({ product, onAddToCart }: ProductCardProps) {
   return (
     <article className="overflow-hidden rounded-card bg-surface shadow-card">
-      <img className="aspect-square w-full object-cover" src={product.imageUrl} alt={product.imageAlt ?? product.name} />
+      <img
+        className="aspect-square w-full object-cover"
+        src={product.imageUrl}
+        alt={product.imageAlt ?? product.name}
+      />
       <div className="grid gap-3 p-section">
-        <Text as="h3" className="font-semibold text-foreground">{product.name}</Text>
+        <Text as="h3" className="font-semibold text-foreground">
+          {product.name}
+        </Text>
         <Text className="text-foreground/70">{product.price}</Text>
         <Button onClick={() => onAddToCart(product.id)}>Add to cart</Button>
       </div>

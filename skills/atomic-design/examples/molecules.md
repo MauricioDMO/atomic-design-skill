@@ -10,7 +10,9 @@ import { Input, type InputProps } from '@/components/atoms/Input';
 import { Label } from '@/components/atoms/Label';
 import { Text } from '@/components/atoms/Text';
 
-export interface FormFieldProps extends Omit<InputProps, 'id' | 'name' | 'hasError' | 'aria-describedby' | 'aria-invalid'> {
+type FormFieldInputProps = Omit<InputProps, 'id' | 'name' | 'hasError' | 'aria-describedby' | 'aria-invalid'>;
+
+export interface FormFieldProps extends FormFieldInputProps {
   id?: string;
   label: string;
   name: string;
@@ -19,19 +21,46 @@ export interface FormFieldProps extends Omit<InputProps, 'id' | 'name' | 'hasErr
   required?: boolean;
 }
 
-export function FormField({ label, name, helpText, error, required, id, ...props }: FormFieldProps) {
+export function FormField({
+  label,
+  name,
+  helpText,
+  error,
+  required,
+  id,
+  ...inputProps
+}: FormFieldProps) {
   const generatedId = useId();
   const fieldId = id ?? `${name}-${generatedId}`;
   const helpId = helpText ? `${fieldId}-help` : undefined;
   const errorId = error ? `${fieldId}-error` : undefined;
-  const describedBy = [helpId, errorId].filter((value): value is string => Boolean(value)).join(' ') || undefined;
+  const describedBy = [helpId, errorId]
+    .filter((value): value is string => Boolean(value))
+    .join(' ') || undefined;
 
   return (
     <div className="grid gap-2">
-      <Label htmlFor={fieldId} required={required}>{label}</Label>
-      <Input {...props} id={fieldId} name={name} required={required} hasError={Boolean(error)} aria-describedby={describedBy} />
-      {helpText && !error ? <Text id={helpId} className="text-sm text-foreground/70">{helpText}</Text> : null}
-      {error ? <Text id={errorId} className="text-sm text-danger" role="alert">{error}</Text> : null}
+      <Label htmlFor={fieldId} required={required}>
+        {label}
+      </Label>
+      <Input
+        {...inputProps}
+        id={fieldId}
+        name={name}
+        required={required}
+        hasError={Boolean(error)}
+        aria-describedby={describedBy}
+      />
+      {helpText && !error ? (
+        <Text id={helpId} className="text-sm text-foreground/70">
+          {helpText}
+        </Text>
+      ) : null}
+      {error ? (
+        <Text id={errorId} className="text-sm text-danger" role="alert">
+          {error}
+        </Text>
+      ) : null}
     </div>
   );
 }
@@ -45,12 +74,15 @@ import { Button } from '@/components/atoms/Button';
 import { Input, type InputProps } from '@/components/atoms/Input';
 import { cn } from '@/lib/cn';
 
-export interface SearchFormProps extends Omit<ComponentPropsWithoutRef<'form'>, 'onSubmit'> {
+type SearchFormElementProps = Omit<ComponentPropsWithoutRef<'form'>, 'onSubmit'>;
+type SearchFormInputProps = Omit<InputProps, 'value' | 'onChange' | 'placeholder'>;
+
+export interface SearchFormProps extends SearchFormElementProps {
   onSubmit: (query: string) => void;
   inputLabel?: string;
   placeholder?: string;
   defaultValue?: string;
-  inputProps?: Omit<InputProps, 'value' | 'onChange' | 'placeholder'>;
+  inputProps?: SearchFormInputProps;
   submitLabel?: string;
 }
 
