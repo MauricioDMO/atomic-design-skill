@@ -12,14 +12,21 @@ export interface MainLayoutProps {
   footer?: ReactNode;
   children: ReactNode;
   sidebar?: ReactNode;
+  sidebarLabel?: string;
 }
 
-export function MainLayout({ header, footer, children, sidebar }: MainLayoutProps) {
+export function MainLayout({ header, footer, children, sidebar, sidebarLabel }: MainLayoutProps) {
+  const sidebarContent = sidebarLabel ? (
+    <aside aria-label={sidebarLabel} className="rounded-card bg-surface p-section shadow-card">{sidebar}</aside>
+  ) : (
+    <div className="rounded-card bg-surface p-section shadow-card">{sidebar}</div>
+  );
+
   return (
     <div className="min-h-dvh bg-surface-muted text-foreground">
       {header}
       <main className="mx-auto grid w-full max-w-7xl gap-section px-section py-8 lg:grid-cols-[16rem_1fr]">
-        {sidebar ? <aside className="rounded-card bg-surface p-section shadow-card">{sidebar}</aside> : null}
+        {sidebar ? sidebarContent : null}
         <div className="rounded-card bg-surface p-section shadow-card">{children}</div>
       </main>
       {footer}

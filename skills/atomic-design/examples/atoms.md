@@ -44,15 +44,21 @@ export function Button({
   disabled,
   children,
   className,
+  type = 'button',
   'aria-label': ariaLabel,
   ...props
 }: ButtonProps) {
+  const accessibleLabel = isLoading
+    ? [loadingLabel, ariaLabel ?? (typeof children === 'string' ? children : undefined)].filter(Boolean).join(', ')
+    : ariaLabel;
+
   return (
     <button
       className={cn(buttonBaseClasses, buttonVariants[variant], buttonSizes[size], className)}
+      type={type}
       disabled={disabled || isLoading}
       aria-busy={isLoading || undefined}
-      aria-label={isLoading ? loadingLabel : ariaLabel}
+      aria-label={accessibleLabel}
       {...props}
     >
       {isLoading ? <span aria-hidden="true">...</span> : leftIcon}
@@ -97,7 +103,8 @@ export function Input({ hasError = false, className, ...props }: InputProps) {
 - When accepting `className`, prefer a project helper such as `cn()` backed by `clsx` and `tailwind-merge` so consumers can extend or override utilities safely.
 - Derive variant prop types from `as const` maps when possible so styles and TypeScript contracts stay in sync.
 - Document whether icon props are decorative or require an accessible label.
-- When an atom exposes a loading state, keep it disabled, mark it busy, and provide an accessible loading label.
+- When an atom exposes a loading state, keep it disabled, mark it busy, and preserve enough label context for assistive technology.
+- Use `type="button"` by default so buttons do not submit parent forms unless `type="submit"` is passed explicitly.
 
 ## See Also
 

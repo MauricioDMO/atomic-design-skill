@@ -5,6 +5,7 @@ Molecules compose atoms into one focused unit.
 ## FormField
 
 ```tsx
+import { useId } from 'react';
 import { Input, type InputProps } from '@/components/atoms/Input';
 import { Label } from '@/components/atoms/Label';
 import { Text } from '@/components/atoms/Text';
@@ -19,7 +20,8 @@ export interface FormFieldProps extends Omit<InputProps, 'id' | 'name' | 'hasErr
 }
 
 export function FormField({ label, name, helpText, error, required, id, ...props }: FormFieldProps) {
-  const fieldId = id ?? `field-${name}`;
+  const generatedId = useId();
+  const fieldId = id ?? `${name}-${generatedId}`;
   const helpId = helpText ? `${fieldId}-help` : undefined;
   const errorId = error ? `${fieldId}-error` : undefined;
   const describedBy = [helpId, errorId].filter((value): value is string => Boolean(value)).join(' ') || undefined;
@@ -27,7 +29,7 @@ export function FormField({ label, name, helpText, error, required, id, ...props
   return (
     <div className="grid gap-2">
       <Label htmlFor={fieldId} required={required}>{label}</Label>
-      <Input {...props} id={fieldId} name={name} hasError={Boolean(error)} aria-describedby={describedBy} />
+      <Input {...props} id={fieldId} name={name} required={required} hasError={Boolean(error)} aria-describedby={describedBy} />
       {helpText && !error ? <Text id={helpId} className="text-sm text-foreground/70">{helpText}</Text> : null}
       {error ? <Text id={errorId} className="text-sm text-danger" role="alert">{error}</Text> : null}
     </div>
@@ -96,6 +98,8 @@ export function SearchForm({
 - Keep variant styling as static class maps instead of interpolated Tailwind class names.
 - Export molecule prop types and avoid blindly extending atom props when names can collide; prefer `Omit` or nested `inputProps` contracts.
 - Do not rely on placeholders as accessible labels; provide a visible label or an `aria-label` when the design omits one.
+- Use generated IDs for label and description relationships when a field can appear more than once on the same page.
+- Keep visual required indicators and native control requirements in sync.
 
 ## See Also
 
